@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RT Technology - Attendance</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f4; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; }
+        button { padding: 10px 20px; margin: 10px; cursor: pointer; font-weight: bold; border: none; border-radius: 5px; }
+        .btn-in { background: green; color: white; }
+        .btn-out { background: orange; color: white; }
+        .creator { margin-top: 20px; font-size: 12px; color: gray; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Raj Tilaks Technology</h2>
+        <input type="text" id="userName" placeholder="Apna Naam Likhein" style="padding: 10px; width: 80%;"><br><br>
+        
+        <button class="btn-in" onclick="testPunch('IN')">PUNCH IN</button>
+        <button class="btn-out" onclick="testPunch('OUT')">PUNCH OUT</button>
+        
+        <p id="msg" style="font-weight: bold; color: blue;"></p>
+        <div class="creator">Created by KD Singh</div>
+    </div>
+
+    <script>
+        function testPunch(type) {
+            var name = document.getElementById('userName').value;
+            if(name == "") {
+                alert("Pehle naam likhein!");
+                return;
+            }
+            var now = new Date();
+            var time = now.getHours() + ":" + now.getMinutes();
+            
+            // Abhi check karte hain ki 10:30 baje hain ya nahi
+            var totalMins = (now.getHours() * 60) + now.getMinutes();
+            if(type == 'IN' && totalMins < 630) {
+                document.getElementById('msg').innerHTML = "🚫 Abhi time nahi hua! 10:30 AM ka wait karein. (Current: " + time + ")";
+                document.getElementById('msg').style.color = "red";
+            } else {
+                document.getElementById('msg').innerHTML = "✅ " + type + " Success at " + time;
+                document.getElementById('msg').style.color = "green";
+            }
+        }
+    </script>
+</body>
+</html>
